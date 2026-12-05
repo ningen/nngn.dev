@@ -61,6 +61,12 @@
     text-rendering: optimizeLegibility;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   ::selection {
     background-color: var(--color-accent);
     color: var(--color-on-accent);
@@ -76,6 +82,7 @@
 
 /* ===== ブログ本文(BlogProse) ===== */
 @utility prose {
+  @apply text-base;
   max-width: none;
 
   & h2 {
@@ -106,12 +113,12 @@
     @apply rounded-sm bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
   }
   & pre {
-    @apply my-6 overflow-x-auto rounded-lg border border-border p-4;
+    @apply my-6 overflow-x-auto rounded-lg border border-border p-3 text-[13px] leading-relaxed sm:p-4 sm:text-sm;
     /* Shiki が pre にインラインで背景色を指定するため、デザイントークンを優先する */
     background-color: var(--color-surface-2) !important;
   }
   & pre code {
-    @apply border-0 bg-transparent p-0 text-sm;
+    @apply border-0 bg-transparent p-0 text-[inherit];
   }
   & blockquote {
     @apply my-6 rounded-r-lg border-l-2 border-accent bg-accent-tint px-4 py-3 text-foreground-2;
@@ -123,6 +130,6 @@
     @apply my-8 border-border;
   }
   & img {
-    @apply rounded-lg border border-border;
+    @apply mx-auto my-6 max-h-[70vh] w-auto rounded-lg border border-border shadow-sm;
   }
 }

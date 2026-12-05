@@ -13,9 +13,9 @@ const { title, description, date } = post.data;
 <article class="border-b border-border">
   <a
     href={`/blog/${post.id}/`}
-    class="group flex items-baseline justify-between gap-6 py-5"
+    class="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-5 transition-colors hover:bg-surface-2/50 active:bg-surface-2/80 sm:gap-6"
   >
-    <div>
+    <div class="min-w-0">
       <time class="font-mono text-xs text-foreground-3" datetime={formatISO(date)}>
         {formatDate(date)}
       </time>

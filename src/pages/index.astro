@@ -2,40 +2,53 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlogListItem from "../components/BlogListItem.astro";
+import {
+  formatDate,
+  formatISO,
+  getDiaryDescription,
+  getDiaryTitle,
+} from "../lib/format";
 
 const posts = (await getCollection("blog"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 
-const techStack = ["Astro", "Tailwind CSS v4", "Markdown", "Cloudflare Pages"];
+const diaryEntries = (await getCollection("diary"))
+  .sort(
+    (a, b) =>
+      b.data.date.valueOf() - a.data.date.valueOf() || b.id.localeCompare(a.id),
+  )
+  .slice(0, 3);
+
+const techStack = ["Astro", "Tailwind CSS v4", "Cloudflare Pages"];
 ---
 
 <BaseLayout title="nngn.dev">
-  <!-- ヒーロー -->
+  <!-- プロフィール帯 -->
   <section class="border-b border-border">
-    <div class="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-      <p class="font-mono text-sm text-accent">PORTFOLIO &amp; TECH BLOG</p>
-      <h1 class="mt-3 text-3xl font-bold leading-snug tracking-tight sm:text-4xl">
-        ポートフォリオと技術メモ
-      </h1>
-      <p class="mt-4 leading-relaxed text-foreground-2">
-        開発の記録を残しています。Astro と Tailwind CSS で構築しています。
+    <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+      <h1 class="text-xl font-bold tracking-tight sm:text-2xl">nngn.dev</h1>
+      <p class="mt-2 text-sm leading-relaxed text-foreground-2 sm:text-base">
+        ポートフォリオと技術メモ、日々の開発記録を置いています。
       </p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-foreground-3">
         <a
-          href="/blog/"
-          class="rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
+          href="https://github.com/ningen"
+          rel="me external"
+          class="text-accent transition-colors hover:text-accent-hover"
         >
-          Blog を見る
+          GitHub ↗
         </a>
+        <span aria-hidden="true">·</span>
+        <span>{techStack.join(" / ")}</span>
       </div>
     </div>
   </section>
 
-  <!-- 最近の投稿 -->
-  <section class="mx-auto max-w-3xl px-6 py-12">
-    <div class="mb-6 flex items-end justify-between">
-      <h2 class="text-xl font-bold tracking-tight">最近の投稿</h2>
+  <!-- 最近の Blog -->
+  <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
+    <div class="mb-5 flex items-end justify-between">
+      <h2 class="text-lg font-bold tracking-tight sm:text-xl">最近の Blog</h2>
       <a
         href="/blog/"
         class="text-sm font-medium text-accent transition-colors hover:text-accent-hover"
@@ -58,16 +71,59 @@ const techStack = ["Astro", "Tailwind CSS v4", "Markdown", "Cloudflare Pages"];
     }
   </section>
 
-  <!-- このサイトについて -->
-  <section class="border-t border-border">
-    <div class="mx-auto max-w-3xl px-6 py-12">
-      <h2 class="text-xl font-bold tracking-tight">このサイトについて</h2>
-      <p class="mt-4 leading-relaxed text-foreground-2">
-        ポートフォリオと技術メモを置く場所です。
-      </p>
-      <p class="mt-5 font-mono text-xs text-foreground-3">
-        {techStack.join(" / ")}
-      </p>
-    </div>
-  </section>
+  <!-- 最近の Diary（エントリがある場合のみ表示） -->
+  {
+    diaryEntries.length > 0 && (
+      <section class="border-t border-border">
+        <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
+          <div class="mb-5 flex items-end justify-between">
+            <h2 class="text-lg font-bold tracking-tight sm:text-xl">
+              最近の Diary
+            </h2>
+            <a
+              href="/diary/"
+              class="text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+            >
+              すべて見る →
+            </a>
+          </div>
+          <div class="border-t border-border">
+            {diaryEntries.map((entry) => (
+              <article class="border-b border-border">
+                <a
+                  href={`/diary/${entry.id}/`}
+                  class="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-4 transition-colors hover:bg-surface-2/50 active:bg-surface-2/80 sm:gap-6"
+                >
+                  <div class="min-w-0">
+                    <time
+                      class="font-mono text-xs text-foreground-3"
+                      datetime={formatISO(entry.data.date)}
+                    >
+                      {formatDate(entry.data.date)}
+                    </time>
+                    <h3 class="mt-1 text-base font-bold tracking-tight transition-colors group-hover:text-accent">
+                      {getDiaryTitle(entry.data.date, entry.data.title)}
+                    </h3>
+                    <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-foreground-2">
+                      {getDiaryDescription(
+                        entry.data.date,
+                        entry.data.description,
+                        entry.body,
+                      )}
+                    </p>
+                  </div>
+                  <span
+                    class="shrink-0 font-mono text-sm text-foreground-3 transition-all group-hover:translate-x-1 group-hover:text-accent"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
