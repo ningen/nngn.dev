@@ -3,6 +3,7 @@ const path = Astro.url.pathname;
 const nav = [
   { href: "/", label: "トップ", active: path === "/" },
   { href: "/blog/", label: "Blog", active: path.startsWith("/blog") },
+  { href: "/diary/", label: "Diary", active: path.startsWith("/diary") },
 ];
 ---
 

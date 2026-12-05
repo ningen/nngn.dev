@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogProse from "../../components/BlogProse.astro";
+import ShareToXButton from "../../components/ShareToXButton.astro";
+import { formatDate, formatISO, getDiaryTitle } from "../../lib/format";
+
+const entries = (await getCollection("diary")).sort(
+  (a, b) =>
+    b.data.date.valueOf() - a.data.date.valueOf() || b.id.localeCompare(a.id),
+);
+
+const renderedEntries = await Promise.all(
+  entries.map(async (entry) => {
+    const { Content } = await render(entry);
+    const permalink = `/diary/${entry.id}/`;
+    const canonicalURL = new URL(permalink, Astro.site ?? Astro.url).toString();
+    const shareText = `${getDiaryTitle(entry.data.date, entry.data.title)} | nngn.dev`;
+    return { entry, Content, permalink, canonicalURL, shareText };
+  }),
+);
+---
+
+<BaseLayout title="Diary" description="日々のメモと短い日記。">
+  <div class="mx-auto max-w-3xl px-6 py-12">
+    <h1 class="text-3xl font-bold tracking-tight">Diary</h1>
+    <p class="mt-2 text-foreground-2">日々のメモと短い日記。</p>
+
+    {
+      renderedEntries.length > 0 ? (
+        <div class="mt-8 border-t border-border">
+          {renderedEntries.map(
+            ({ entry, Content, permalink, canonicalURL, shareText }) => (
+              <article class="border-b border-border py-8">
+                <header class="flex flex-wrap items-baseline justify-between gap-3">
+                  <div>
+                    <a
+                      href={permalink}
+                      class="font-mono text-sm text-foreground-3 transition-colors hover:text-accent"
+                    >
+                      <time datetime={formatISO(entry.data.date)}>
+                        {formatDate(entry.data.date)}
+                      </time>
+                    </a>
+                    {entry.data.title?.trim() && (
+                      <h2 class="mt-1.5 text-xl font-bold tracking-tight">
+                        <a
+                          href={permalink}
+                          class="transition-colors hover:text-accent"
+                        >
+                          {entry.data.title}
+                        </a>
+                      </h2>
+                    )}
+                  </div>
+                </header>
+                <BlogProse class="mt-4">
+                  <Content />
+                </BlogProse>
+                <footer class="mt-6 flex items-center justify-between gap-4">
+                  <a
+                    href={permalink}
+                    class="font-mono text-xs text-foreground-3 transition-colors hover:text-accent"
+                  >
+                    パーマリンク →
+                  </a>
+                  <ShareToXButton text={shareText} url={canonicalURL} />
+                </footer>
+              </article>
+            ),
+          )}
+        </div>
+      ) : (
+        <p class="mt-8 rounded-lg border border-dashed border-border bg-surface px-4 py-10 text-center text-sm text-foreground-3">
+          まだ日記はありません。<code
+            class="rounded-sm border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em]"
+            >src/content/diary/</code
+          >
+          に Markdown を追加するとタイムラインに表示されます。
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>

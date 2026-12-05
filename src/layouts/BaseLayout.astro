@@ -6,14 +6,17 @@ import SiteFooter from "../components/SiteFooter.astro";
 interface Props {
   title: string;
   description?: string;
+  ogType?: "website" | "article";
 }
 
 const {
   title,
   description = "ポートフォリオと技術メモを置く場所です。",
+  ogType = "website",
 } = Astro.props;
 
 const pageTitle = title === "nngn.dev" ? title : `${title} | nngn.dev`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
@@ -23,6 +26,15 @@ const pageTitle = title === "nngn.dev" ? title : `${title} | nngn.dev`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="nngn.dev" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -36,3 +36,33 @@ content:
       - name: body
         label: Body
         type: rich-text
+
+  - name: diary
+    label: Diary
+    type: collection
+    path: src/content/diary
+    filename:
+      template: "{year}-{month}-{day}-{hour}{minute}.md"
+      field: create
+    format: yaml-frontmatter
+    view:
+      fields: [date, title]
+      primary: date
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: title
+        label: Title
+        type: string
+        required: false
+      - name: body
+        label: Body
+        type: rich-text

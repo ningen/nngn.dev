@@ -18,4 +18,21 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+/**
+ * 日記(Markdown)
+ * ファイルは src/content/diary/*.md。スマホから気軽に書けるよう date のみ必須。
+ */
+const diary = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/diary",
+    generateId: ({ entry }) => entry.replace(/\.md$/i, "").normalize("NFC"),
+  }),
+  schema: z.object({
+    date: z.coerce.date(),
+    title: z.string().optional(),
+    description: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, diary };
