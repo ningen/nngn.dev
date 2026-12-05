@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BlogProse from "../../components/BlogProse.astro";
 import ShareToXButton from "../../components/ShareToXButton.astro";
-import { formatDate, formatISO, getDiaryTitle } from "../../lib/format";
+import { formatISO, getDiaryTitle } from "../../lib/format";
 
 const entries = (await getCollection("diary")).sort(
   (a, b) =>
@@ -22,47 +22,46 @@ const renderedEntries = await Promise.all(
 ---
 
 <BaseLayout title="Diary" description="日々のメモと短い日記。">
-  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
-    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Diary</h1>
-    <p class="mt-2 text-foreground-2">日々のメモと短い日記。</p>
+  <div class="mx-auto max-w-2xl px-5 pt-9 pb-14 sm:px-6 sm:pt-11 sm:pb-16">
+    <h1 class="mb-2 font-en text-[11.5px] font-medium tracking-[0.06em] text-caption">
+      DIARY
+    </h1>
 
     {
       renderedEntries.length > 0 ? (
-        <div class="mt-8 border-t border-border">
+        <div class="flex flex-col">
           {renderedEntries.map(
             ({ entry, Content, permalink, canonicalURL, shareText }) => (
-              <article class="border-b border-border py-8">
-                <header class="flex flex-wrap items-baseline justify-between gap-3">
-                  <div>
-                    <a
-                      href={permalink}
-                      class="font-mono text-sm text-foreground-3 transition-colors hover:text-accent"
-                    >
-                      <time datetime={formatISO(entry.data.date)}>
-                        {formatDate(entry.data.date)}
-                      </time>
-                    </a>
-                    {entry.data.title?.trim() && (
-                      <h2 class="mt-1.5 text-xl font-bold tracking-tight">
-                        <a
-                          href={permalink}
-                          class="transition-colors hover:text-accent"
-                        >
-                          {entry.data.title}
-                        </a>
-                      </h2>
-                    )}
-                  </div>
-                </header>
-                <BlogProse class="mt-4">
-                  <Content />
-                </BlogProse>
-                <footer class="mt-6 flex items-center justify-between gap-4">
+              <article class="border-b border-border-subtle py-6 last:border-b-0">
+                <header>
                   <a
                     href={permalink}
-                    class="font-mono text-xs text-foreground-3 transition-colors hover:text-accent"
+                    class="font-mono text-[11.5px] text-foreground-3 transition-colors hover:text-accent"
                   >
-                    パーマリンク →
+                    <time datetime={formatISO(entry.data.date)}>
+                      {formatISO(entry.data.date)}
+                    </time>
+                  </a>
+                  {entry.data.title?.trim() && (
+                    <h2 class="mt-1.5 text-[16.5px] font-medium leading-[1.55] text-foreground">
+                      <a
+                        href={permalink}
+                        class="transition-colors hover:text-accent"
+                      >
+                        {entry.data.title}
+                      </a>
+                    </h2>
+                  )}
+                </header>
+                <BlogProse class="mt-2.5">
+                  <Content />
+                </BlogProse>
+                <footer class="mt-5 flex items-center justify-between gap-4 text-[12.5px]">
+                  <a
+                    href={permalink}
+                    class="font-mono text-[11.5px] text-foreground-3 transition-colors hover:text-accent"
+                  >
+                    #{formatISO(entry.data.date)}
                   </a>
                   <ShareToXButton text={shareText} url={canonicalURL} />
                 </footer>
@@ -71,12 +70,8 @@ const renderedEntries = await Promise.all(
           )}
         </div>
       ) : (
-        <p class="mt-8 rounded-lg border border-dashed border-border bg-surface px-4 py-10 text-center text-sm text-foreground-3">
-          まだ日記はありません。<code
-            class="rounded-sm border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em]"
-            >src/content/diary/</code
-          >
-          に Markdown を追加するとタイムラインに表示されます。
+        <p class="py-4 text-[13.5px] leading-[1.95] text-foreground-3">
+          まだ日記はありません。
         </p>
       )
     }

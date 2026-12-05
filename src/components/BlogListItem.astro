@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { formatDate, formatISO } from "../lib/format";
+import { formatISO } from "../lib/format";
 
 interface Props {
   post: CollectionEntry<"blog">;
@@ -10,27 +10,21 @@ const { post } = Astro.props;
 const { title, description, date } = post.data;
 ---
 
-<article class="border-b border-border">
-  <a
-    href={`/blog/${post.id}/`}
-    class="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-5 transition-colors hover:bg-surface-2/50 active:bg-surface-2/80 sm:gap-6"
-  >
-    <div class="min-w-0">
-      <time class="font-mono text-xs text-foreground-3" datetime={formatISO(date)}>
-        {formatDate(date)}
-      </time>
-      <h2
-        class="mt-1 text-lg font-bold tracking-tight transition-colors group-hover:text-accent"
-      >
-        {title}
-      </h2>
-      <p class="mt-1 text-sm leading-relaxed text-foreground-2">{description}</p>
-    </div>
-    <span
-      class="shrink-0 font-mono text-sm text-foreground-3 transition-all group-hover:translate-x-1 group-hover:text-accent"
-      aria-hidden="true"
+<article class="border-b border-border-subtle py-[15px] last:border-b-0">
+  <a href={`/blog/${post.id}/`} class="group flex flex-col gap-1">
+    <time
+      class="font-mono text-[11.5px] text-foreground-3"
+      datetime={formatISO(date)}
     >
-      →
-    </span>
+      {formatISO(date)}
+    </time>
+    <h2
+      class="text-[16.5px] font-medium leading-[1.55] text-foreground transition-colors group-hover:text-accent"
+    >
+      {title}
+    </h2>
+    <p class="line-clamp-2 text-[13px] leading-[1.75] text-foreground-2">
+      {description}
+    </p>
   </a>
 </article>

@@ -6,7 +6,7 @@ interface Props {
   class?: string;
 }
 
-const { text, url, label = "Xでシェア", class: className } = Astro.props;
+const { text, url, label = "X に投稿する", class: className } = Astro.props;
 
 const intentUrl = new URL("https://x.com/intent/tweet");
 intentUrl.searchParams.set("text", text);
@@ -17,21 +17,11 @@ intentUrl.searchParams.set("url", url);
   href={intentUrl.toString()}
   target="_blank"
   rel="noopener noreferrer"
-  aria-label={`${text} をXでシェア`}
+  aria-label={`${text} を X に投稿する`}
   class:list={[
-    "inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-2 transition-colors hover:border-border-strong hover:bg-surface-2 hover:text-foreground",
+    "text-[12.5px] text-accent underline-offset-4 transition-colors hover:text-accent-hover hover:underline",
     className,
   ]}
 >
-  <svg
-    class="h-3.5 w-3.5 shrink-0"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-  >
-    <path
-      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-    ></path>
-  </svg>
-  <span>{label}</span>
+  {label}
 </a>
