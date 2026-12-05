@@ -1,63 +1,55 @@
 @import "tailwindcss";
 
 /*
- * nngn.dev デザイントークン
- * -------------------------
- * このファイルが UI の見た目の単一の情報源(Single Source of Truth)です。
- * Tailwind CSS v4 の @theme で定義すると、各トークンが自動的に
- * ユーティリティクラスになります(例: --color-accent → text-accent / bg-accent)。
- *
- * 確認: /styleguide ページにすべてのトークンの実物見本があります。
+ * nngn.dev デザイントークン（Clean Sans / A-3β）
+ * ---------------------------------------------
+ * 純白の紙面に濃いスレートの活字と余白だけで構成するミニマル設計。
+ * 確認: /styleguide
  */
 
 @theme {
-  /* ===== カラー / ニュートラル(共通基盤) ===== */
-  --color-background: #fafaf9; /* ページ背景(わずかに温かい紙色) */
-  --color-surface: #ffffff; /* カード・パネル面 */
-  --color-surface-2: #f5f5f4; /* 弱い面(コード背景など) */
-  --color-border: #e7e5e4; /* 境界線 */
-  --color-border-strong: #d6d3d1; /* 強調したい境界線 */
+  /* ===== カラー / サーフェス・境界 ===== */
+  --color-background: #ffffff; /* 純白ベース */
+  --color-surface: #ffffff; /* フラット面 */
+  --color-surface-2: #f6f8fa; /* コードブロック・インラインコード背景 */
+  --color-border: #edf1f4; /* 極薄区切り線（ヘッダー・フッター・セクション） */
+  --color-border-subtle: #f1f4f6; /* 極薄区切り線（リスト行間） */
 
   /* ===== カラー / テキスト ===== */
-  --color-foreground: #1c1917; /* 本文 */
-  --color-foreground-2: #57534e; /* 補足テキスト */
-  --color-foreground-3: #78716c; /* 弱いテキスト・メタ情報 */
+  --color-foreground: #191e24; /* 主テキスト・見出し・ブランド */
+  --color-body: #2c343c; /* 本文テキスト */
+  --color-foreground-2: #67727d; /* 補足・概要テキスト */
+  --color-foreground-3: #939ea8; /* 日付・メタ・フッター */
+  --color-nav: #7e8994; /* 非アクティブナビ */
+  --color-caption: #8a95a0; /* セクションキャプション */
 
-  /* ===== カラー / アクセント(インディゴ) ===== */
-  --color-accent: #4f46e5; /* リンク・ボタン・強調。白文字比 6.3:1 (WCAG AA) */
-  --color-accent-hover: #4338ca; /* ホバー時 */
-  --color-accent-tint: #eef2ff; /* 淡い面(タグ背景・引用など) */
-  --color-on-accent: #ffffff; /* アクセント上のテキスト */
+  /* ===== カラー / アクセント（ホバー・テキストリンクのみ） ===== */
+  --color-accent: #2d5a88; /* 淡い藍 */
+  --color-accent-hover: #23476c; /* ホバー・アクティブ時の深い藍 */
+  --color-on-accent: #ffffff; /* 選択ハイライト上の文字 */
 
   /* ===== タイポグラフィ ===== */
-  --font-sans: "Inter", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN",
+  --font-sans: "Zen Kaku Gothic New", "Inter", "Hiragino Kaku Gothic ProN",
     "Yu Gothic", system-ui, sans-serif;
+  --font-en: "Inter", "Zen Kaku Gothic New", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* 本文は 15px・行間 1.8 で読みやすさを優先 */
+  /* 本文は読みやすさ優先の行間 1.92 */
   --text-sm: 0.875rem;
-  --text-sm--line-height: 1.7;
+  --text-sm--line-height: 1.75;
   --text-base: 0.9375rem;
-  --text-base--line-height: 1.8;
-
-  /* ===== 角丸 ===== */
-  --radius-sm: 4px; /* チップ・コード */
-  --radius-md: 8px; /* 入力・小さなパネル */
-  --radius-lg: 12px; /* カード */
-  /* 9999px は Tailwind 標準の rounded-full を使用 */
-
-  /* ===== 影 ===== */
-  --shadow-sm: 0 1px 2px 0 rgb(28 25 23 / 0.04); /* ほんのり */
-  --shadow-md: 0 4px 16px 0 rgb(28 25 23 / 0.08); /* ふんわり */
+  --text-base--line-height: 1.92;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-background);
   }
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "palt";
     text-rendering: optimizeLegibility;
   }
 
@@ -72,64 +64,75 @@
     color: var(--color-on-accent);
   }
 
-  /* キーボード操作時のフォーカスはアクセント色で明示 */
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
-    border-radius: var(--radius-sm);
+    border-radius: 3px;
   }
 }
 
-/* ===== ブログ本文(BlogProse) ===== */
+/* ===== 本文タイポグラフィ（BlogProse） ===== */
 @utility prose {
-  @apply text-base;
+  @apply text-[14.5px] leading-[1.92] text-body sm:text-[15px];
   max-width: none;
 
+  & > :first-child {
+    margin-top: 0;
+  }
+  & > :last-child {
+    margin-bottom: 0;
+  }
   & h2 {
-    @apply mt-10 mb-4 text-xl font-bold tracking-tight;
+    @apply mt-10 mb-4 text-[18px] font-bold leading-[1.55] tracking-[-0.01em] text-foreground sm:text-[19px];
   }
   & h3 {
-    @apply mt-8 mb-3 text-lg font-bold tracking-tight;
+    @apply mt-8 mb-3 text-[16px] font-bold leading-[1.55] tracking-[-0.01em] text-foreground;
   }
   & p {
     @apply my-5;
   }
   & a {
-    @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:text-accent-hover hover:decoration-accent;
+    @apply text-accent underline decoration-accent/35 underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-accent;
   }
   & ul {
-    @apply my-5 list-disc space-y-1.5 pl-6;
+    @apply my-5 list-disc space-y-1.5 pl-5;
   }
   & ol {
-    @apply my-5 list-decimal space-y-1.5 pl-6;
+    @apply my-5 list-decimal space-y-1.5 pl-5;
   }
   & li::marker {
-    color: var(--color-accent);
+    color: var(--color-foreground-3);
   }
   & strong {
-    @apply font-semibold;
+    @apply font-semibold text-foreground;
   }
   & code {
-    @apply rounded-sm bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
+    @apply rounded-[4px] bg-surface-2 px-1.5 py-0.5 font-mono text-[0.84em] text-[#24292f];
   }
   & pre {
-    @apply my-6 overflow-x-auto rounded-lg border border-border p-3 text-[13px] leading-relaxed sm:p-4 sm:text-sm;
-    /* Shiki が pre にインラインで背景色を指定するため、デザイントークンを優先する */
+    @apply my-6 overflow-x-auto rounded-[6px] px-3.5 py-3 font-mono text-[12px] leading-[1.7] text-[#24292f] sm:px-4 sm:py-3.5 sm:text-[12.5px];
+    /* Shiki のインライン背景色よりデザイントークンを優先する */
     background-color: var(--color-surface-2) !important;
   }
   & pre code {
     @apply border-0 bg-transparent p-0 text-[inherit];
   }
   & blockquote {
-    @apply my-6 rounded-r-lg border-l-2 border-accent bg-accent-tint px-4 py-3 text-foreground-2;
+    @apply my-6 pl-4 text-foreground-2;
   }
   & blockquote p {
-    @apply my-0;
+    @apply my-2;
+  }
+  & blockquote p:first-child {
+    @apply mt-0;
+  }
+  & blockquote p:last-child {
+    @apply mb-0;
   }
   & hr {
     @apply my-8 border-border;
   }
   & img {
-    @apply mx-auto my-6 max-h-[70vh] w-auto rounded-lg border border-border shadow-sm;
+    @apply mx-auto my-6 max-h-[70vh] w-auto rounded-[6px];
   }
 }
