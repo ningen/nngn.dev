@@ -133,6 +133,6 @@
     @apply my-8 border-border;
   }
   & img {
-    @apply mx-auto my-6 max-h-[70vh] w-auto rounded-[6px];
+    @apply mx-auto my-6 max-h-[70vh] w-auto rounded-[6px] border border-border;
   }
 }
