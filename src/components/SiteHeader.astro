@@ -9,9 +9,19 @@ const isDiary = path.startsWith("/diary");
     <div class="flex items-center justify-between border-b border-border pt-6 pb-4 sm:pt-12 sm:pb-5">
       <a
         href="/"
-        class="font-en text-[14.5px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-accent sm:text-[15px]"
+        class="inline-flex items-center gap-2 font-en text-[14.5px] font-semibold tracking-[-0.01em] text-foreground transition-colors hover:text-accent sm:text-[15px]"
       >
-        nngn.dev
+        <svg
+          class="h-[22px] w-[22px] shrink-0 rounded-full border border-[#E2E7EC] bg-[#F2F4F7]"
+          viewBox="0 0 160 160"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="54" cy="62" r="10" fill="#191E24" />
+          <circle cx="106" cy="62" r="10" fill="#191E24" />
+          <rect x="42" y="100" width="76" height="14" rx="7" fill="#191E24" />
+        </svg>
+        <span>nngn.dev</span>
       </a>
       <nav
         class="flex items-center gap-4 font-en text-[12.5px] sm:gap-[22px] sm:text-[13px]"
