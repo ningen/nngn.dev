@@ -7,7 +7,9 @@ content:
     label: Blog
     type: collection
     path: src/content/blog
-    filename: "{primary}.md"
+    filename:
+      template: "{year}-{month}-{day}-{hour}{minute}.md"
+      field: create
     format: yaml-frontmatter
     view:
       fields: [title, date]
