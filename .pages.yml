@@ -7,9 +7,7 @@ content:
     label: Blog
     type: collection
     path: src/content/blog
-    filename:
-      template: "{year}-{month}-{day}-{hour}{minute}.md"
-      field: create
+    filename: "{year}-{month}-{day}-{hour}{minute}.md"
     format: yaml-frontmatter
     view:
       fields: [title, date]
@@ -41,9 +39,7 @@ content:
     label: Diary
     type: collection
     path: src/content/diary
-    filename:
-      template: "{year}-{month}-{day}-{hour}{minute}.md"
-      field: create
+    filename: "{year}-{month}-{day}-{hour}{minute}.md"
     format: yaml-frontmatter
     view:
       fields: [date, title]
