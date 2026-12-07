@@ -7,16 +7,19 @@ interface Props {
   title: string;
   description?: string;
   ogType?: "website" | "article";
+  ogImage?: string;
 }
 
 const {
   title,
   description = "ポートフォリオと技術メモを置く場所です。",
   ogType = "website",
+  ogImage = "/og/default.png",
 } = Astro.props;
 
 const pageTitle = title === "nngn.dev" ? title : `${title} | nngn.dev`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const ogImageURL = new URL(ogImage, Astro.site ?? Astro.url).toString();
 ---
 
 <!doctype html>
@@ -32,9 +35,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content="nngn.dev" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

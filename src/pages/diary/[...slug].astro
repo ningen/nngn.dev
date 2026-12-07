@@ -39,7 +39,12 @@ const canonicalURL = new URL(
 const shareText = `${diaryTitle} | nngn.dev`;
 ---
 
-<BaseLayout title={diaryTitle} description={description} ogType="article">
+<BaseLayout
+  title={diaryTitle}
+  description={description}
+  ogType="article"
+  ogImage={`/og/diary/${entry.id}.png`}
+>
   <article class="mx-auto max-w-2xl px-5 pt-8 pb-14 sm:px-6 sm:pt-11 sm:pb-16">
     <header class="mb-6 sm:mb-8">
       <time
